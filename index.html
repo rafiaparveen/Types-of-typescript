@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Max | Premium Pizza</title>
+
+<style>
+:root {
+    --bg: #0b090a;
+    --surface: #160d10;
+    --surface-strong: rgba(255, 255, 255, 0.08);
+    --text: #ffebe0;
+    --muted: #ffb84f;
+    --accent: #ff2c2c;
+    --accent-dark: #a00a00;
+    --card: #1f1214;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0b090a 0%, #130b10 100%);
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -60px;
+    right: -100px;
+    width: 360px;
+    height: 360px;
+    background: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80') center/cover no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+    filter: blur(3px);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -80px;
+    left: -90px;
+    width: 420px;
+    height: 420px;
+    background: url('https://images.unsplash.com/photo-1601924582975-4d3a8e52c6f0?w=900&q=80') center/cover no-repeat;
+    opacity: 0.14;
+    pointer-events: none;
+    filter: blur(4px);
+}
+
+img {
+    display: block;
+    width: 100%;
+    border-radius: 24px;
+}
+
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand span {
+    font-size: 2rem;
+}
+
+.brand strong {
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-top: 32px;
+}
+
+.hero-copy h1 {
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    line-height: 0.95;
+    margin-bottom: 20px;
+    color:#ff2c2c;
+}
+
+.hero-copy p {
+    max-width: 620px;
+    color: #ffb84f;
+    line-height: 1.9;
+    margin-bottom: 28px;
+    font-size: 1rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 205, 0, 0.16);
+    color: var(--accent);
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 205, 0, 0.12);
+    border-radius: 22px;
+    padding: 22px;
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.order-panel,
+.flavor-menu {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255, 205, 0, 0.14);
+    border-radius: 32px;
+    padding: 28px;
+    box-shadow: 0 40px 110px rgba(0,0,0,0.22);
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    gap: 12px;
+}
+
+.order-meta strong {
+    font-size: 1.7rem;
+}
+
+.order-meta span {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.order-panel p {
+    color: #d4c57f;
+    line-height: 1.8;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #d4c57f;
+    font-size: 0.95rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f5f5f5;
+    border: 1px solid rgba(255, 44, 44, 0.65);
+    border-radius: 16px;
+    color: #222;
+    font-size: 1rem;
+    appearance: none;
+    position: relative;
+    z-index: 2;
+    font-weight: 500;
+}
+
+select option {
+    background: #fff;
+    color: #222;
+    padding: 8px;
+}
+
+select option:checked {
+    background: linear-gradient(#ff2c2c, #ff2c2c);
+    background-color: #ff2c2c !important;
+    color: #fff !important;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: rgba(255, 44, 44, 0.95);
+    box-shadow: 0 0 0 4px rgba(255, 44, 44, 0.16);
+}
+
+button {
+    width: 100%;
+    padding: 16px 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(90deg,#ffcd00,#e64500);
+    color: #111;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(230,57,70,0.24);
+}
+
+.summary {
+    margin-top: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.result {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 18px;
+    color: #f5e3a1;
+    line-height: 1.8;
+}
+
+.flavor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.flavor-card {
+    background: #1b1516;
+    border: 1px solid rgba(255, 205, 0, 0.15);
+    border-radius: 22px;
+    padding: 18px;
+}
+
+.flavor-card strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.flavor-card span {
+    color: #d3c07d;
+    line-height: 1.7;
+}
+
+.pizza-gallery {
+    margin-top: 48px;
+}
+
+.pizza-gallery h2 {
+    color: #ff2c2c;
+    margin-bottom: 20px;
+    font-size: 2.4rem;
+}
+
+.pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.pizza-card {
+    background: #191117;
+    border: 1px solid rgba(255, 205, 0, 0.12);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.pizza-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.pizza-card-body {
+    padding: 18px;
+}
+
+.pizza-card-body strong {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.pizza-card-body p {
+    color: #d4c57f;
+    line-height: 1.7;
+}
+
+.footer {
+    margin-top: 56px;
+    text-align: center;
+    color: #d4c57f;
+    font-size: 0.95rem;
+    padding-bottom: 24px;
+}
+
+@media (max-width: 950px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+    .flavor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.pizza-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.order-panel {
+    animation: slideInUp 0.7s ease-out;
+}
+
+button {
+    animation: fadeIn 0.8s ease-out;
+}
+
+button:active {
+    animation: pulse 0.3s ease-in-out;
+}
+
+.contact-section {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 44, 44, 0.12);
+    border-radius: 32px;
+    padding: 40px;
+    margin-top: 48px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: #ff2c2c;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.contact-section p {
+    color: #ffb84f;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.contact-links a {
+    color: #ff2c2c;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 24px;
+    border: 2px solid #ff2c2c;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover {
+    background: #ff2c2c;
+    color: #fff;
+}
+
+.site-footer {
+    margin-top: 32px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 44, 44, 0.12);
+    text-align: center;
+    color: #ffb84f;
+}
+
+.site-footer p {
+    margin: 10px 0;
+}
+
+.site-footer strong {
+    color: #ff2c2c;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+    <header class="site-header">
+        <div class="brand">
+            <span>🍕</span>
+            <strong>Pizza Max</strong>
+        </div>
+        <nav>
+            <a href="#order">Order Now</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="badge">BEST SELLER · HOT & FRESH</div>
+            <h1 style="color:#ff2c2c;">Delicious Pizza — Add your favorite flavor now.</h1>
+            <p style="color:#ffb84f;">Choose from savory red sauces, golden cheese, and fresh oven-baked toppings. This Pizza Max page is styled with red, yellow, and black for a bold restaurant look.</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <strong>4.9/5</strong>
+                    <span>Customer rating</span>
+                </div>
+                <div class="stat-card">
+                    <strong>25 min</strong>
+                    <span>Average delivery</span>
+                </div>
+                <div class="stat-card">
+                    <strong>200+</strong>
+                    <span>Orders per day</span>
+                </div>
+            </div>
+
+            <div class="flavor-menu">
+                <h3>All Pizza Flavors</h3>
+                <div class="flavor-grid">
+                    <div class="flavor-card"><strong>Chicken Fajita</strong><span>Zesty chicken with peppers and onions.</span></div>
+                    <div class="flavor-card"><strong>Chicken Tikka</strong><span>Spicy tikka-style chicken with rich sauce.</span></div>
+                    <div class="flavor-card"><strong>Pepperoni</strong><span>Classic pepperoni with extra cheese.</span></div>
+                    <div class="flavor-card"><strong>Cheese Lover</strong><span>Four cheeses melted to perfection.</span></div>
+                    <div class="flavor-card"><strong>BBQ Pizza</strong><span>Sweet BBQ sauce with grilled chicken.</span></div>
+                    <div class="flavor-card"><strong>Veggie Supreme</strong><span>Loaded with mushrooms, peppers, and olives.</span></div>
+                    <div class="flavor-card"><strong>Margherita</strong><span>Fresh basil, tomato, and mozzarella.</span></div>
+                    <div class="flavor-card"><strong>Spicy Sausage</strong><span>Hot sausage with jalapeños and onion.</span></div>
+                    <div class="flavor-card"><strong>Mexican Fiesta</strong><span>Beans, corn, salsa, and melted cheese.</span></div>
+                    <div class="flavor-card"><strong>Hawaiian</strong><span>Pineapple, ham, and melted cheese.</span></div>
+                    <div class="flavor-card"><strong>Paneer Makhani</strong><span>Indian-style paneer with creamy sauce.</span></div>
+                    <div class="flavor-card"><strong>Double Cheese Burst</strong><span>Extra cheese inside and out.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="order-panel" id="order" style="background-image: url('https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=1200&q=80'); background-size: cover; background-position: center; color: #fff;">
+            <div style="background: rgba(0,0,0,0.55); border-radius: 28px; padding: 24px;">
+                <img src="https://images.unsplash.com/photo-1601924582975-4d3a8e52c6f0?w=900&q=80" alt="Delicious pizza" loading="lazy">
+                <div class="order-meta">
+                    <strong id="pizzaName"></strong>
+                    <span id="pizzaPrice"></span>
+                </div>
+            <p id="pizzaDescription"></p>
+
+            <div class="form-group">
+                <label for="flavor">Flavor</label>
+                <select id="flavor">
+                    <option value="Chicken Fajita">Chicken Fajita</option>
+                    <option value="Chicken Tikka">Chicken Tikka</option>
+                    <option value="Pepperoni">Pepperoni</option>
+                    <option value="Cheese Lover">Cheese Lover</option>
+                    <option value="BBQ Pizza">BBQ Pizza</option>
+                    <option value="Veggie Supreme">Veggie Supreme</option>
+                    <option value="Margherita">Margherita</option>
+                    <option value="Spicy Sausage">Spicy Sausage</option>
+                    <option value="Mexican Fiesta">Mexican Fiesta</option>
+                    <option value="Hawaiian">Hawaiian</option>
+                    <option value="Paneer Makhani">Paneer Makhani</option>
+                    <option value="Double Cheese Burst">Double Cheese Burst</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="size">Size</label>
+                <select id="size">
+                    <option value="0">Regular</option>
+                    <option value="250">Large (+Rs. 250)</option>
+                    <option value="450">Extra Large (+Rs. 450)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="qty">Quantity</label>
+                <input type="number" id="qty" value="1" min="1">
+            </div>
+
+            <button onclick="placeOrder()">Add To Cart</button>
+            <p id="total" class="summary">Total: Rs. 1200</p>
+            <div id="result" class="result">Choose your pizza and click Add To Cart for a delicious order summary.</div>
+        </div>
+    </aside>
+    </section>
+
+    <section class="pizza-gallery">
+        <h2>Delicious Pizza Gallery</h2>
+        <div class="pizza-grid">
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=800&q=80" alt="Delicious pepperoni pizza">
+                <div class="pizza-card-body">
+                    <strong>Pepperoni Blast</strong>
+                    <p>Classic pepperoni with spicy cheese and crispy crust.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1548365328-7bc0571cfb55?w=800&q=80" alt="Delicious cheese pizza">
+                <div class="pizza-card-body">
+                    <strong>Cheese Lover</strong>
+                    <p>Rich four-cheese blend melted perfectly on every slice.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="Delicious veggie pizza">
+                <div class="pizza-card-body">
+                    <strong>Veggie Supreme</strong>
+                    <p>Fresh vegetables, herbs, and golden-baked crust.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1601924582975-4d3a8e52c6f0?w=800&q=80" alt="Delicious BBQ pizza">
+                <div class="pizza-card-body">
+                    <strong>BBQ Pizza</strong>
+                    <p>Smoky barbecue chicken with melted cheese.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80" alt="Delicious margherita pizza">
+                <div class="pizza-card-body">
+                    <strong>Margherita</strong>
+                    <p>Fresh basil, tomato, and creamy mozzarella.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80" alt="Delicious Hawaiian pizza">
+                <div class="pizza-card-body">
+                    <strong>Hawaiian</strong>
+                    <p>Pineapple, ham, and sweet-salty toppings.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1606717566168-208bde302c16?w=800&q=80" alt="Delicious Paneer Makhani pizza">
+                <div class="pizza-card-body">
+                    <strong>Paneer Makhani</strong>
+                    <p>Indian-style paneer with creamy tomato sauce.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1595521624446-5a3f3daff6ff?w=800&q=80" alt="Delicious Spicy Sausage pizza">
+                <div class="pizza-card-body">
+                    <strong>Spicy Sausage</strong>
+                    <p>Hot sausage with jalapeños and onions.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&q=80" alt="Delicious Mexican Fiesta pizza">
+                <div class="pizza-card-body">
+                    <strong>Mexican Fiesta</strong>
+                    <p>Beans, corn, salsa, and melted cheese.</p>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1571997477035-031ba047380f?w=800&q=80" alt="Delicious Double Cheese Burst pizza">
+                <div class="pizza-card-body">
+                    <strong>Double Cheese Burst</strong>
+                    <p>Extra cheese inside and out for ultimate indulgence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Get in Touch</h2>
+        <p>Have questions about our pizzas? Want to place a bulk order? We'd love to hear from you!</p>
+        <div class="contact-links">
+            <a href="tel:+923001234567">📞 Call Us</a>
+            <a href="mailto:order@pizzamax.com">📧 Email</a>
+            <a href="#order">🛒 Order Now</a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p><strong>Pizza Max</strong> — Premium Pizza Delivery</p>
+        <p>Fast • Fresh • Delicious | Available 24/7</p>
+        <p>&copy; 2026 Pizza Max. All rights reserved.</p>
+    </footer>
+</div>
+
+<script src="app.js" defer></script>
+<script>console.log('Pizza Max site ready');</script>
+</body>
+</html>
